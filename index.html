@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FC Jiskra Modrá — sportovní areál</title>
+<meta name="description" content="Sportovní areál FC Jiskra Modrá u Děčína: fotbalová hřiště, ubytování, tenis, wellness a sauna v srdci Českosaského Švýcarska." />
+<meta name="keywords" content="Jiskra Modrá, fotbal, sportovní areál, ubytování, tenis, sauna, wellness, soustředění, Děčín, Českosaské Švýcarsko" />
+<meta name="author" content="FC Jiskra Modrá" />
+<meta name="robots" content="index,follow" />
+
+<!-- Open Graph -->
+<meta property="og:title" content="FC Jiskra Modrá — sportovní areál" />
+<meta property="og:description" content="Fotbal, ubytování, tenis a wellness v srdci Českosaského Švýcarska." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jiskramodra.cz" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   FC Jiskra Modrá — design tokens
+   Paleta odvozená ze subjektu: trávník, pískovec Českosaského
+   Švýcarska, sytá zeleň lesů a teplé pole. Sport = energie nahoře,
+   resort = klid a teplo dole.
+   ============================================================ */
+:root{
+  --pitch:        #0f3d2e;  /* hluboká zeleň trávníku */
+  --pitch-deep:   #0a2c20;
+  --grass:        #2f7d4f;  /* živá tráva */
+  --line:         #f4f1e9;  /* lajny na hřišti / pískovec */
+  --sand:         #e7dec9;  /* pískovec, teplý podklad resortu */
+  --cream:        #faf7f0;
+  --ink:          #15201b;
+  --ink-soft:     #4a564f;
+  --flare:        #ff5a2c;  /* signální oranž — dres / akcent */
+  --flare-deep:   #e0431a;
+  --stone:        #c9c2b2;
+  --radius:       18px;
+  --radius-sm:    10px;
+  --maxw:         1180px;
+  --ease:         cubic-bezier(.22,.61,.36,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{animation:none !important; transition:none !important}
+}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.04;font-weight:700;letter-spacing:-.02em}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* eyebrow / štítek */
+.eyebrow{
+  font-family:'Inter';font-weight:700;font-size:12px;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--flare);display:inline-flex;align-items:center;gap:9px;
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--flare)}
+
+/* ============================================================
+   HEADER / NAV
+   ============================================================ */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  transition:background .35s var(--ease), box-shadow .35s var(--ease);
+}
+header.scrolled{
+  background:rgba(10,44,32,.94);
+  backdrop-filter:blur(10px);
+  box-shadow:0 1px 0 rgba(255,255,255,.08);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--line)}
+.brand .crest{
+  width:38px;height:auto;
+  display:grid;place-items:center;
+  flex:none;
+}
+.brand b{font-family:'Bricolage Grotesque';font-weight:600;font-size:19px;letter-spacing:.01em;line-height:1}
+.brand span{display:block;font-family:'Inter';font-weight:600;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--flare);margin-top:3px}
+
+.nav-links{display:flex;align-items:center;gap:30px;list-style:none}
+.nav-links a{
+  color:var(--line);font-weight:500;font-size:14.5px;
+  opacity:.82;transition:opacity .2s;position:relative;padding:4px 0;
+}
+.nav-links a:hover{opacity:1}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;
+  background:var(--flare);transition:width .25s var(--ease);
+}
+.nav-links a:hover::after{width:100%}
+
+.nav-right{display:flex;align-items:center;gap:18px}
+.langs{display:flex;gap:4px;background:rgba(255,255,255,.1);padding:4px;border-radius:999px}
+.langs button{
+  border:0;background:transparent;color:var(--line);
+  font-family:'Inter';font-weight:700;font-size:12px;letter-spacing:.05em;
+  padding:5px 11px;border-radius:999px;cursor:pointer;opacity:.7;transition:.2s;
+}
+.langs button:hover{opacity:1}
+.langs button.active{background:var(--flare);color:#fff;opacity:1}
+
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{width:26px;height:2px;background:var(--line);transition:.3s}
+
+/* ============================================================
+   HERO — sport, energie
+   ============================================================ */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  background:
+    radial-gradient(120% 80% at 70% 10%, rgba(47,125,79,.35), transparent 60%),
+    linear-gradient(160deg,var(--pitch) 0%, var(--pitch-deep) 100%);
+  color:var(--line);overflow:hidden;
+}
+/* lajnování hřiště v pozadí */
+.hero::before{
+  content:"";position:absolute;inset:0;opacity:.5;
+  background-image:
+    linear-gradient(90deg, transparent 49.7%, rgba(244,241,233,.05) 49.7%, rgba(244,241,233,.05) 50.3%, transparent 50.3%),
+    repeating-linear-gradient(180deg, transparent 0 79px, rgba(244,241,233,.025) 79px 80px);
+  pointer-events:none;
+}
+.hero-photo{
+  position:absolute;inset:0;opacity:.32;
+  background:#16442f;
+  background-image:linear-gradient(115deg,#16442f,#0c3122 60%,#1f5638);
+}
+.hero .wrap{position:relative;z-index:2;padding-top:90px;padding-bottom:60px;width:100%}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:end}
+.hero h1{
+  font-size:clamp(46px,7vw,92px);font-weight:800;letter-spacing:-.03em;
+  margin:22px 0 0;
+}
+.hero h1 em{font-style:normal;color:var(--flare);font-weight:800}
+.hero-lead{
+  font-size:clamp(16px,1.5vw,19px);color:rgba(244,241,233,.82);
+  max-width:46ch;margin-top:24px;
+}
+.hero-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{
+  font-family:'Inter';font-weight:600;font-size:15px;
+  padding:15px 28px;border-radius:999px;cursor:pointer;border:0;
+  transition:transform .2s var(--ease), background .2s, box-shadow .2s;
+  display:inline-flex;align-items:center;gap:9px;
+}
+.btn-primary{background:var(--flare);color:#fff;box-shadow:0 8px 24px rgba(255,90,44,.35)}
+.btn-primary:hover{transform:translateY(-2px);background:var(--flare-deep);box-shadow:0 12px 30px rgba(255,90,44,.45)}
+.btn-ghost{background:transparent;color:var(--line);box-shadow:inset 0 0 0 1.5px rgba(244,241,233,.4)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--line);transform:translateY(-2px)}
+
+/* hero stat panel */
+.hero-stats{display:flex;flex-direction:column;gap:2px}
+.hero-stats .stat{
+  border-left:2px solid var(--flare);padding:10px 0 10px 18px;
+}
+.hero-stats .num{font-family:'Bricolage Grotesque';font-size:clamp(34px,4.5vw,52px);font-weight:600;line-height:1;color:var(--line)}
+.hero-stats .lbl{font-size:13px;letter-spacing:.04em;color:rgba(244,241,233,.7);margin-top:6px}
+
+.scroll-hint{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  z-index:3;color:rgba(244,241,233,.6);font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.scroll-hint .line{width:1px;height:34px;background:linear-gradient(rgba(244,241,233,.5),transparent);animation:drop 2s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============================================================
+   SECTIONS — obecné
+   ============================================================ */
+section{padding:96px 0;position:relative}
+.sec-head{max-width:620px;margin-bottom:52px}
+.sec-head h2{font-size:clamp(30px,4vw,46px);margin:16px 0 0;letter-spacing:-.01em}
+.sec-head p{color:var(--ink-soft);font-size:17px;margin-top:16px}
+
+/* O klubu — na krémovém */
+.about{background:var(--cream)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about-text p{color:var(--ink-soft);font-size:16.5px;margin-bottom:16px}
+.about-text p strong{color:var(--ink)}
+.about-figs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:14px}
+.about-figs .ph:first-child{grid-column:1/3}
+
+/* placeholder na fotku */
+.ph{
+  position:relative;border-radius:var(--radius);overflow:hidden;
+  background:
+    repeating-linear-gradient(45deg, var(--sand) 0 12px, #ded4bd 12px 24px);
+  min-height:200px;display:grid;place-items:center;
+  color:var(--ink-soft);
+}
+.ph::after{
+  content:attr(data-label);
+  font-family:'Inter';font-weight:600;font-size:13px;letter-spacing:.04em;
+  background:rgba(250,247,240,.9);padding:7px 14px;border-radius:999px;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+.ph.tall{min-height:340px}
+.ph.haspic::after{display:none}
+.ph.dark{background:repeating-linear-gradient(45deg,#173d2c 0 12px,#12342459 12px 24px)}
+.ph.dark::after{background:rgba(15,61,46,.9);color:var(--line)}
+
+/* Nabídka — pruh karet, přechod do resortu */
+.offer{background:linear-gradient(180deg,var(--cream) 0%, var(--sand) 100%)}
+.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{
+  background:#fff;border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 1px 2px rgba(21,32,27,.06);
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease);
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(21,32,27,.12)}
+.card .ph{border-radius:0;min-height:210px}
+.card-body{padding:24px 24px 28px}
+.card-body h3{font-size:23px;margin-bottom:8px}
+.card-body p{color:var(--ink-soft);font-size:15px}
+.card .tag{
+  font-family:'Inter';font-weight:700;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--grass);margin-bottom:6px;
+}
+
+/* Ubytování / wellness — resort, teplo a klid */
+.stay{background:var(--sand)}
+.stay .sec-head .eyebrow{color:var(--grass)}
+.stay .sec-head .eyebrow::before{background:var(--grass)}
+.stay-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.stay-feats{list-style:none;margin-top:26px;display:grid;gap:2px}
+.stay-feats li{
+  display:flex;align-items:center;gap:14px;padding:15px 0;
+  border-top:1px solid rgba(21,32,27,.1);font-size:16px;
+}
+.stay-feats li:last-child{border-bottom:1px solid rgba(21,32,27,.1)}
+.stay-feats .ic{
+  width:34px;height:34px;flex:none;border-radius:9px;background:var(--pitch);
+  color:var(--line);display:grid;place-items:center;font-size:16px;
+}
+.stay-figs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stay-figs .ph{min-height:230px}
+.stay-figs .ph:first-child{grid-row:1/3;min-height:auto}
+
+/* Reference / kluby — tmavý pruh, hřiště */
+.refs{
+  background:linear-gradient(160deg,var(--pitch),var(--pitch-deep));
+  color:var(--line);
+}
+.refs .sec-head h2{color:var(--line)}
+.refs .sec-head p{color:rgba(244,241,233,.72)}
+.ref-logos{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:14px}
+.ref-logos .logo{
+  aspect-ratio:3/2;border-radius:var(--radius-sm);
+  background:rgba(255,255,255,.06);
+  display:grid;place-items:center;text-align:center;
+  font-family:'Inter';font-weight:600;font-size:13px;color:rgba(244,241,233,.85);
+  padding:10px;transition:background .25s;border:1px solid rgba(255,255,255,.07);
+}
+.ref-logos .logo:hover{background:rgba(255,255,255,.11)}
+
+/* Galerie */
+.gallery{background:var(--cream)}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gal-grid .ph{min-height:180px;cursor:pointer}
+.gal-grid .ph:nth-child(1){grid-column:span 2;grid-row:span 2;min-height:auto}
+
+/* Partneři */
+.partners{background:var(--sand);padding:72px 0}
+.partner-row{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:10px}
+.partner-row .logo{
+  background:#fff;border-radius:12px;min-width:150px;height:84px;
+  display:grid;place-items:center;color:var(--ink-soft);
+  font-family:'Inter';font-weight:600;font-size:14px;padding:12px;text-align:center;
+  box-shadow:0 1px 2px rgba(0,0,0,.05);transition:transform .2s;
+}
+.partner-row .logo:hover{transform:translateY(-3px)}
+
+/* Kontakt */
+.contact{background:var(--pitch-deep);color:var(--line);padding:96px 0}
+.contact .sec-head h2{color:var(--line)}
+.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:54px}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.person h4{font-family:'Bricolage Grotesque';font-size:18px;color:var(--line);margin-bottom:3px}
+.person .role{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--flare);margin-bottom:10px}
+.person a,.person div{color:rgba(244,241,233,.8);font-size:14.5px;font-family:'Inter'}
+.person a:hover{color:var(--flare)}
+.addr-card{
+  background:rgba(255,255,255,.05);border-radius:var(--radius);padding:30px;
+  border:1px solid rgba(255,255,255,.08);
+}
+.addr-card h4{font-family:'Bricolage Grotesque';font-size:20px;color:var(--line);margin-bottom:14px}
+.addr-card p{color:rgba(244,241,233,.82);font-size:15px;margin-bottom:4px}
+.addr-card .map-ph{
+  margin-top:18px;border-radius:var(--radius-sm);min-height:200px;
+  background:repeating-linear-gradient(45deg,#15402d 0 12px,#10322370 12px 24px);
+  display:grid;place-items:center;color:rgba(244,241,233,.7);font-size:13px;
+}
+
+/* Footer */
+footer{background:#08231a;color:rgba(244,241,233,.6);padding:40px 0;font-size:13px}
+.foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.foot-row a{color:rgba(244,241,233,.8)}
+.foot-row a:hover{color:var(--flare)}
+
+/* reveal animace */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease), transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:900px){
+  .nav-links{
+    position:fixed;top:74px;left:0;right:0;
+    background:rgba(10,44,32,.98);backdrop-filter:blur(10px);
+    flex-direction:column;gap:0;padding:10px 0;
+    max-height:0;overflow:hidden;transition:max-height .35s var(--ease);
+  }
+  .nav-links.open{max-height:420px;border-top:1px solid rgba(255,255,255,.08)}
+  .nav-links li{width:100%}
+  .nav-links a{display:block;padding:15px 24px;opacity:.9}
+  .burger{display:flex}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-stats{flex-direction:row;flex-wrap:wrap;gap:20px}
+  .hero-stats .stat{flex:1;min-width:120px}
+  .about-grid,.stay-grid,.contact-grid{grid-template-columns:1fr;gap:36px}
+  .offer-grid{grid-template-columns:1fr}
+  .gal-grid{grid-template-columns:repeat(2,1fr)}
+  .gal-grid .ph:nth-child(1){grid-column:span 2}
+  .ref-logos{grid-template-columns:repeat(3,1fr)}
+  .people{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  section{padding:68px 0}
+  .gal-grid{grid-template-columns:1fr;}
+  .gal-grid .ph:nth-child(1){grid-column:span 1}
+  .ref-logos{grid-template-columns:repeat(2,1fr)}
+  .about-figs{grid-template-columns:1fr}
+  .about-figs .ph:first-child{grid-column:1}
+  .stay-figs{grid-template-columns:1fr}
+  .stay-figs .ph:first-child{grid-row:auto}
+}
+
+/* keyboard focus */
+a:focus-visible,button:focus-visible{outline:3px solid var(--flare);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="FC Jiskra Modrá">
+      <span class="crest"><img src="images/logojiskra.png" alt="" style="width:36px;height:auto;display:block"></span>
+      <span><b>Jiskra Modrá</b><span data-i18n="brand_sub">Sportovní areál</span></span>
+    </a>
+    <ul class="nav-links" id="navlinks">
+      <li><a href="#about" data-i18n="nav_about">O areálu</a></li>
+      <li><a href="#offer" data-i18n="nav_offer">Nabídka</a></li>
+      <li><a href="#stay" data-i18n="nav_stay">Ubytování</a></li>
+      <li><a href="#refs" data-i18n="nav_refs">Reference</a></li>
+      <li><a href="#gallery" data-i18n="nav_gallery">Galerie</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">Kontakt</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="langs" role="group" aria-label="Jazyk">
+        <button data-lang="cs" class="active">CZ</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="de">DE</button>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero-photo" data-photo="hero" style="background-image:url(images/header4.jpg);background-size:cover;background-position:center;opacity:.4"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow" data-i18n="hero_eyebrow">Českosaské Švýcarsko · od 1948</span>
+        <h1 data-i18n-html="hero_title">Víc než hřiště.<br><em>Celý areál.</em></h1>
+        <p class="hero-lead" data-i18n="hero_lead">Fotbalová hřiště, ubytování, tenis a wellness na jednom místě — zázemí pro soustředění prvoligových klubů z Čech i zahraničí, nedaleko Děčína.</p>
+        <div class="hero-cta">
+          <a href="#stay" class="btn btn-primary" data-i18n="hero_cta1">Soustředění &amp; pobyty</a>
+          <a href="#contact" class="btn btn-ghost" data-i18n="hero_cta2">Kontaktovat klub</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num">2</div><div class="lbl" data-i18n="stat1">travnatá hřiště</div></div>
+        <div class="stat"><div class="num">40+</div><div class="lbl" data-i18n="stat2">lůžek v areálu</div></div>
+        <div class="stat"><div class="num">∞</div><div class="lbl" data-i18n="stat3">wellness po tréninku</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span data-i18n="scroll">Prohlédnout</span><span class="line"></span></div>
+</section>
+
+<!-- ================= O AREÁLU ================= -->
+<section class="about reveal" id="about">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <span class="eyebrow" data-i18n="about_eyebrow">O areálu</span>
+      <h2 data-i18n="about_title" style="font-size:clamp(30px,4vw,46px);margin:16px 0 22px">Sportovní areál v srdci Českosaského Švýcarska</h2>
+      <p data-i18n-html="about_p1">Areál FC Jiskra Modrá leží v Ústeckém kraji nedaleko <strong>Děčína, Ústí nad Labem a Teplic</strong>, ve vyhledávané oblasti Českosaského Švýcarska.</p>
+      <p data-i18n="about_p2">Většina klubů investuje vše do A mužstva. My jdeme jinou cestou — budujeme na české poměry výjimečný multifunkční sportovní areál, kam se týmy rády vracejí.</p>
+      <p data-i18n="about_p3">Pořádáme celonárodní turnaje i mezinárodní přípravné zápasy ligových mužstev a provozujeme fotbalovou akademii přípravek.</p>
+    </div>
+    <div class="about-figs">
+      <div class="ph haspic tall" data-photo="about1" data-label="Letecký pohled na areál" style="background-image:url(images/jiskra_modra_018.jpg);background-size:cover;background-position:center"></div>
+      <div class="ph haspic" data-photo="about2" data-label="Hlavní hřiště" style="background-image:url(images/header6.jpg);background-size:cover;background-position:center"></div>
+      <div class="ph haspic" data-photo="about3" data-label="Tribuna" style="background-image:url(images/jiskra_modra_027.jpg);background-size:cover;background-position:center"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NABÍDKA ================= -->
+<section class="offer reveal" id="offer">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="offer_eyebrow">Co nabízíme</span>
+      <h2 data-i18n="offer_title">Pro kluby, firmy i jednotlivce</h2>
+      <p data-i18n="offer_lead">Od týdenního soustředění po firemní víkend — vše se zázemím na jednom místě.</p>
+    </div>
+    <div class="offer-grid">
+      <article class="card">
+        <div class="ph haspic" data-photo="offer1" data-label="Fotbal" style="background-image:url(images/jiskra_modra_022.jpg);background-size:cover;background-position:center"></div>
+        <div class="card-body">
+          <div class="tag" data-i18n="offer_c1_tag">Sportovní kluby</div>
+          <h3 data-i18n="offer_c1_title">Soustředění &amp; přípravy</h3>
+          <p data-i18n="offer_c1_text">Travnatá hřiště, předzápasové přípravy, víkendové pobyty a kompletní servis pro celý tým.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph haspic" data-photo="offer2" data-label="Sál / akce" style="background-image:url(images/jiskra_modra_003.jpg);background-size:cover;background-position:center"></div>
+        <div class="card-body">
+          <div class="tag" data-i18n="offer_c2_tag">Firmy &amp; skupiny</div>
+          <h3 data-i18n="offer_c2_title">Akce &amp; meetingy</h3>
+          <p data-i18n="offer_c2_text">Meetingy, společenské akce, svatby, firemní večírky a rauty v klidném prostředí.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph haspic" data-photo="offer3" data-label="Tenis &amp; wellness" style="background-image:url(images/jiskra_modra_027.jpg);background-size:cover;background-position:center"></div>
+        <div class="card-body">
+          <div class="tag" data-i18n="offer_c3_tag">Volný čas</div>
+          <h3 data-i18n="offer_c3_title">Tenis, bazén &amp; sauna</h3>
+          <p data-i18n="offer_c3_text">Tenisový kurt s umělou trávou, venkovní bazén, sauna a vířivka pro regeneraci i odpočinek.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UBYTOVÁNÍ / WELLNESS ================= -->
+<section class="stay reveal" id="stay">
+  <div class="wrap stay-grid">
+    <div>
+      <span class="eyebrow" data-i18n="stay_eyebrow">Ubytování &amp; wellness</span>
+      <h2 data-i18n="stay_title" style="font-size:clamp(30px,4vw,46px);margin:16px 0 18px">Zázemí, kde tým načerpá síly</h2>
+      <p data-i18n="stay_lead" style="color:var(--ink-soft);font-size:16.5px">Pohodlné ubytování přímo v areálu, plná penze a wellness na dosah od hřiště. Po tréninku stačí pár kroků.</p>
+      <ul class="stay-feats">
+        <li><span class="ic">⌂</span><span data-i18n="stay_f1">Ubytování přímo v areálu</span></li>
+        <li><span class="ic">♨</span><span data-i18n="stay_f2">Sauna, vířivka a venkovní bazén</span></li>
+        <li><span class="ic">⚲</span><span data-i18n="stay_f3">Masážní centrum propojené s hotelem</span></li>
+        <li><span class="ic">⊕</span><span data-i18n="stay_f4">Plná penze a strava pro celý tým</span></li>
+      </ul>
+    </div>
+    <div class="stay-figs">
+      <div class="ph haspic" data-photo="stay1" style="background-image:url(images/jiskra_modra_011.jpg);background-size:cover;background-position:center"></div>
+      <div class="ph haspic" data-photo="stay2" style="background-image:url(images/jiskra_modra_009.jpg);background-size:cover;background-position:center"></div>
+      <div class="ph haspic" data-photo="stay3" style="background-image:url(images/jiskra_modra_006.jpg);background-size:cover;background-position:center"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REFERENCE ================= -->
+<section class="refs reveal" id="refs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="refs_eyebrow">Hostili jsme</span>
+      <h2 data-i18n="refs_title">Kluby z Čech i zahraničí</h2>
+      <p data-i18n="refs_lead">Na soustředění a přípravné zápasy k nám jezdí ligové týmy z celé Evropy.</p>
+    </div>
+    <div class="ref-logos">
+      <div class="logo">FK Teplice</div>
+      <div class="logo">FK Ústí nad Labem</div>
+      <div class="logo">FC Baník Ostrava</div>
+      <div class="logo">SG Dynamo Drážďany</div>
+      <div class="logo">FK Dinamo Minsk</div>
+      <div class="logo" data-i18n="refs_more">a další kluby…</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERIE ================= -->
+<section class="gallery reveal" id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="gal_eyebrow">Galerie</span>
+      <h2 data-i18n="gal_title">Areál na fotkách</h2>
+    </div>
+    <div class="gal-grid">
+      <div class="ph haspic" data-photo="gal1" style="background-image:url(images/jiskra_modra_018.jpg);background-size:cover;background-position:center"></div>
+      <div class="ph haspic" style="background-image:url(images/header.jpg);background-size:cover;background-position:center"></div>
+      <div class="ph haspic" style="background-image:url(images/jiskra_modra_031.jpg);background-size:cover;background-position:center"></div>
+      <div class="ph haspic" style="background-image:url(images/jiskra_modra_027.jpg);background-size:cover;background-position:center"></div>
+      <div class="ph haspic" style="background-image:url(images/jiskra_modra_011.jpg);background-size:cover;background-position:center"></div>
+      <div class="ph haspic" style="background-image:url(images/jiskra_modra_055.jpg);background-size:cover;background-position:center"></div>
+      <div class="ph haspic" style="background-image:url(images/jiskra_modra_020.jpg);background-size:cover;background-position:center"></div>
+      <div class="ph haspic" style="background-image:url(images/jiskra_modra_050.jpg);background-size:cover;background-position:center"></div>
+      <div class="ph haspic" style="background-image:url(images/jiskra_modra_003.jpg);background-size:cover;background-position:center"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTNEŘI ================= -->
+<section class="partners reveal" id="partners">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:30px">
+      <span class="eyebrow" data-i18n="part_eyebrow">Partneři</span>
+      <h2 data-i18n="part_title" style="font-size:clamp(26px,3.4vw,38px);margin-top:14px">Děkujeme za podporu</h2>
+    </div>
+    <div class="partner-row">
+      <div class="logo">Město Jílové</div>
+      <div class="logo">Fortuna</div>
+      <div class="logo">INTERPAP Office</div>
+      <div class="logo">Visp s.r.o.</div>
+      <div class="logo">Skanpak</div>
+      <div class="logo">Fincentrum</div>
+      <div class="logo">Lékárna Jílové</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KONTAKT ================= -->
+<section class="contact reveal" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="con_eyebrow">Kontakt</span>
+      <h2 data-i18n="con_title">Ozvěte se nám</h2>
+      <p style="color:rgba(244,241,233,.72)" data-i18n="con_lead">Rádi vás přivítáme v našem prostředí. Domluvte si termín soustředění nebo akce.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="people">
+        <div class="person">
+          <div class="role" data-i18n="con_r1">Jednatel</div>
+          <h4>Tomáš Fejfar</h4>
+          <div>+420 608 983 998</div>
+          <a href="mailto:fotbalmodra@seznam.cz">fotbalmodra@seznam.cz</a>
+        </div>
+        <div class="person">
+          <div class="role" data-i18n="con_r2">Předseda</div>
+          <h4>Martin Fejfar</h4>
+          <div>+420 731 103 418</div>
+        </div>
+        <div class="person">
+          <div class="role" data-i18n="con_r3">Komunikace v AJ/NJ</div>
+          <h4>Bc. Petr Konšal</h4>
+          <div>+420 606 632 547</div>
+        </div>
+        <div class="person">
+          <div class="role" data-i18n="con_r4">Rezervace</div>
+          <h4>FC Jiskra Modrá</h4>
+          <a href="mailto:fotbalmodra@seznam.cz">fotbalmodra@seznam.cz</a>
+          <div>+420 777 988 966</div>
+        </div>
+      </div>
+      <div class="addr-card">
+        <h4 data-i18n="con_addr_t">Sídlo a fakturační adresa</h4>
+        <p><strong>FC Jiskra Modrá</strong></p>
+        <p>Kamenec 33, 407 01 Děčín</p>
+        <p data-i18n="con_country">Česká republika</p>
+        <p style="margin-top:10px">IČO: 14867788</p>
+        <p>DIČ: CZ14867788</p>
+        <div class="map-ph" data-i18n="con_map">Mapa — Jiskra Modrá</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>© <span id="year"></span> FC Jiskra Modrá · Kamenec 33, Děčín</div>
+    <div>
+      <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a> ·
+      <a href="#top" data-i18n="foot_top">Nahoru ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   i18n — CZ (default) / EN / DE, vše v jednom souboru
+   ============================================================ */
+const I18N = {
+  cs:{
+    brand_sub:"Sportovní areál",
+    nav_about:"O areálu", nav_offer:"Nabídka", nav_stay:"Ubytování",
+    nav_refs:"Reference", nav_gallery:"Galerie", nav_contact:"Kontakt",
+    hero_eyebrow:"Českosaské Švýcarsko · od 1948",
+    hero_title:"Víc než hřiště.<br><em>Celý areál.</em>",
+    hero_lead:"Fotbalová hřiště, ubytování, tenis a wellness na jednom místě — zázemí pro soustředění prvoligových klubů z Čech i zahraničí, nedaleko Děčína.",
+    hero_cta1:"Soustředění & pobyty", hero_cta2:"Kontaktovat klub",
+    stat1:"travnatá hřiště", stat2:"lůžek v areálu", stat3:"wellness po tréninku",
+    scroll:"Prohlédnout",
+    about_eyebrow:"O areálu",
+    about_title:"Sportovní areál v srdci Českosaského Švýcarska",
+    about_p1:"Areál FC Jiskra Modrá leží v Ústeckém kraji nedaleko <strong>Děčína, Ústí nad Labem a Teplic</strong>, ve vyhledávané oblasti Českosaského Švýcarska.",
+    about_p2:"Většina klubů investuje vše do A mužstva. My jdeme jinou cestou — budujeme na české poměry výjimečný multifunkční sportovní areál, kam se týmy rády vracejí.",
+    about_p3:"Pořádáme celonárodní turnaje i mezinárodní přípravné zápasy ligových mužstev a provozujeme fotbalovou akademii přípravek.",
+    offer_eyebrow:"Co nabízíme", offer_title:"Pro kluby, firmy i jednotlivce",
+    offer_lead:"Od týdenního soustředění po firemní víkend — vše se zázemím na jednom místě.",
+    offer_c1_tag:"Sportovní kluby", offer_c1_title:"Soustředění & přípravy",
+    offer_c1_text:"Travnatá hřiště, předzápasové přípravy, víkendové pobyty a kompletní servis pro celý tým.",
+    offer_c2_tag:"Firmy & skupiny", offer_c2_title:"Akce & meetingy",
+    offer_c2_text:"Meetingy, společenské akce, svatby, firemní večírky a rauty v klidném prostředí.",
+    offer_c3_tag:"Volný čas", offer_c3_title:"Tenis, bazén & sauna",
+    offer_c3_text:"Tenisový kurt s umělou trávou, venkovní bazén, sauna a vířivka pro regeneraci i odpočinek.",
+    stay_eyebrow:"Ubytování & wellness", stay_title:"Zázemí, kde tým načerpá síly",
+    stay_lead:"Pohodlné ubytování přímo v areálu, plná penze a wellness na dosah od hřiště. Po tréninku stačí pár kroků.",
+    stay_f1:"Ubytování přímo v areálu", stay_f2:"Sauna, vířivka a venkovní bazén",
+    stay_f3:"Masážní centrum propojené s hotelem", stay_f4:"Plná penze a strava pro celý tým",
+    refs_eyebrow:"Hostili jsme", refs_title:"Kluby z Čech i zahraničí",
+    refs_lead:"Na soustředění a přípravné zápasy k nám jezdí ligové týmy z celé Evropy.",
+    refs_more:"a další kluby…",
+    gal_eyebrow:"Galerie", gal_title:"Areál na fotkách",
+    part_eyebrow:"Partneři", part_title:"Děkujeme za podporu",
+    con_eyebrow:"Kontakt", con_title:"Ozvěte se nám",
+    con_lead:"Rádi vás přivítáme v našem prostředí. Domluvte si termín soustředění nebo akce.",
+    con_r1:"Jednatel", con_r2:"Předseda", con_r3:"Komunikace v AJ/NJ", con_r4:"Rezervace",
+    con_addr_t:"Sídlo a fakturační adresa", con_country:"Česká republika",
+    con_map:"Mapa — Jiskra Modrá", foot_top:"Nahoru ↑",
+  },
+  en:{
+    brand_sub:"Sports complex",
+    nav_about:"The venue", nav_offer:"What we offer", nav_stay:"Accommodation",
+    nav_refs:"References", nav_gallery:"Gallery", nav_contact:"Contact",
+    hero_eyebrow:"Bohemian Switzerland · since 1948",
+    hero_title:"More than a pitch.<br><em>A whole complex.</em>",
+    hero_lead:"Football pitches, accommodation, tennis and wellness in one place — a training base for top-flight clubs from Czechia and abroad, near Děčín.",
+    hero_cta1:"Training camps & stays", hero_cta2:"Contact the club",
+    stat1:"grass pitches", stat2:"beds on site", stat3:"wellness after training",
+    scroll:"Explore",
+    about_eyebrow:"The venue",
+    about_title:"A sports complex in the heart of Bohemian Switzerland",
+    about_p1:"The FC Jiskra Modrá complex lies in the Ústí region near <strong>Děčín, Ústí nad Labem and Teplice</strong>, in the sought-after Bohemian Switzerland area.",
+    about_p2:"Most clubs pour everything into the first team. We take a different path — building a multifunctional sports complex that's exceptional by Czech standards, one teams love to return to.",
+    about_p3:"We host national tournaments and international friendlies for league teams, and run a youth football academy.",
+    offer_eyebrow:"What we offer", offer_title:"For clubs, companies and individuals",
+    offer_lead:"From a week-long training camp to a corporate weekend — everything on one site.",
+    offer_c1_tag:"Sports clubs", offer_c1_title:"Camps & preparation",
+    offer_c1_text:"Grass pitches, pre-match prep, weekend stays and full service for the whole squad.",
+    offer_c2_tag:"Companies & groups", offer_c2_title:"Events & meetings",
+    offer_c2_text:"Meetings, social events, weddings, company parties and banquets in calm surroundings.",
+    offer_c3_tag:"Leisure", offer_c3_title:"Tennis, pool & sauna",
+    offer_c3_text:"Artificial-grass tennis court, outdoor pool, sauna and hot tub for recovery and relaxation.",
+    stay_eyebrow:"Accommodation & wellness", stay_title:"A base where the team recharges",
+    stay_lead:"Comfortable accommodation right on site, full board and wellness steps from the pitch. After training, it's just a short walk.",
+    stay_f1:"Accommodation right on site", stay_f2:"Sauna, hot tub and outdoor pool",
+    stay_f3:"Massage centre linked to the hotel", stay_f4:"Full board and catering for the whole team",
+    refs_eyebrow:"We've hosted", refs_title:"Clubs from Czechia and abroad",
+    refs_lead:"League teams from across Europe come to us for camps and friendlies.",
+    refs_more:"and more clubs…",
+    gal_eyebrow:"Gallery", gal_title:"The venue in photos",
+    part_eyebrow:"Partners", part_title:"Thank you for your support",
+    con_eyebrow:"Contact", con_title:"Get in touch",
+    con_lead:"We'll be glad to welcome you. Arrange a date for your camp or event.",
+    con_r1:"Managing director", con_r2:"Chairman", con_r3:"EN/DE communication", con_r4:"Reservations",
+    con_addr_t:"Registered & billing address", con_country:"Czech Republic",
+    con_map:"Map — Jiskra Modrá", foot_top:"Back to top ↑",
+  },
+  de:{
+    brand_sub:"Sportanlage",
+    nav_about:"Die Anlage", nav_offer:"Angebot", nav_stay:"Unterkunft",
+    nav_refs:"Referenzen", nav_gallery:"Galerie", nav_contact:"Kontakt",
+    hero_eyebrow:"Sächsisch-Böhmische Schweiz · seit 1948",
+    hero_title:"Mehr als ein Platz.<br><em>Eine ganze Anlage.</em>",
+    hero_lead:"Fußballplätze, Unterkunft, Tennis und Wellness an einem Ort — Trainingsbasis für Erstligaklubs aus Tschechien und dem Ausland, nahe Děčín.",
+    hero_cta1:"Trainingslager & Aufenthalte", hero_cta2:"Klub kontaktieren",
+    stat1:"Rasenplätze", stat2:"Betten vor Ort", stat3:"Wellness nach dem Training",
+    scroll:"Entdecken",
+    about_eyebrow:"Die Anlage",
+    about_title:"Eine Sportanlage im Herzen der Böhmischen Schweiz",
+    about_p1:"Die Anlage des FC Jiskra Modrá liegt in der Region Ústí nahe <strong>Děčín, Ústí nad Labem und Teplice</strong>, im beliebten Gebiet der Böhmischen Schweiz.",
+    about_p2:"Die meisten Klubs investieren alles in die erste Mannschaft. Wir gehen einen anderen Weg — wir bauen eine für tschechische Verhältnisse außergewöhnliche multifunktionale Sportanlage, in die Teams gerne zurückkehren.",
+    about_p3:"Wir veranstalten landesweite Turniere und internationale Vorbereitungsspiele für Ligamannschaften und betreiben eine Nachwuchs-Fußballakademie.",
+    offer_eyebrow:"Unser Angebot", offer_title:"Für Klubs, Firmen und Einzelgäste",
+    offer_lead:"Vom einwöchigen Trainingslager bis zum Firmenwochenende — alles an einem Ort.",
+    offer_c1_tag:"Sportvereine", offer_c1_title:"Trainingslager & Vorbereitung",
+    offer_c1_text:"Rasenplätze, Spielvorbereitung, Wochenendaufenthalte und Rundumservice für das ganze Team.",
+    offer_c2_tag:"Firmen & Gruppen", offer_c2_title:"Events & Meetings",
+    offer_c2_text:"Meetings, gesellschaftliche Anlässe, Hochzeiten, Firmenfeiern und Bankette in ruhiger Umgebung.",
+    offer_c3_tag:"Freizeit", offer_c3_title:"Tennis, Pool & Sauna",
+    offer_c3_text:"Tennisplatz mit Kunstrasen, Außenpool, Sauna und Whirlpool zur Regeneration und Erholung.",
+    stay_eyebrow:"Unterkunft & Wellness", stay_title:"Ein Ort, an dem das Team auftankt",
+    stay_lead:"Komfortable Unterkunft direkt auf der Anlage, Vollpension und Wellness nur wenige Schritte vom Platz.",
+    stay_f1:"Unterkunft direkt auf der Anlage", stay_f2:"Sauna, Whirlpool und Außenpool",
+    stay_f3:"Massagezentrum mit dem Hotel verbunden", stay_f4:"Vollpension und Verpflegung für das ganze Team",
+    refs_eyebrow:"Zu Gast waren", refs_title:"Klubs aus Tschechien und dem Ausland",
+    refs_lead:"Ligateams aus ganz Europa kommen zu uns für Trainingslager und Freundschaftsspiele.",
+    refs_more:"und weitere Klubs…",
+    gal_eyebrow:"Galerie", gal_title:"Die Anlage in Bildern",
+    part_eyebrow:"Partner", part_title:"Danke für die Unterstützung",
+    con_eyebrow:"Kontakt", con_title:"Schreiben Sie uns",
+    con_lead:"Wir heißen Sie gerne willkommen. Vereinbaren Sie einen Termin für Ihr Trainingslager oder Event.",
+    con_r1:"Geschäftsführer", con_r2:"Vorsitzender", con_r3:"Kommunikation EN/DE", con_r4:"Reservierungen",
+    con_addr_t:"Sitz & Rechnungsadresse", con_country:"Tschechische Republik",
+    con_map:"Karte — Jiskra Modrá", foot_top:"Nach oben ↑",
+  }
+};
+
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.getAttribute('data-i18n');
+    if(I18N[lang][k]!==undefined) el.textContent = I18N[lang][k];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+    const k = el.getAttribute('data-i18n-html');
+    if(I18N[lang][k]!==undefined) el.innerHTML = I18N[lang][k];
+  });
+  document.querySelectorAll('.ph[data-label]').forEach(el=>{}); // labels zůstávají CZ pro tebe při editaci
+  document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+  try{ localStorage.setItem('jm_lang', lang); }catch(e){}
+}
+document.querySelectorAll('.langs button').forEach(b=>{
+  b.addEventListener('click', ()=>setLang(b.dataset.lang));
+});
+let startLang='cs';
+try{ const s=localStorage.getItem('jm_lang'); if(s&&I18N[s]) startLang=s; }catch(e){}
+setLang(startLang);
+
+/* header scroll stav */
+const hdr=document.getElementById('hdr');
+const onScroll=()=>hdr.classList.toggle('scrolled', window.scrollY>40);
+onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+/* mobilní menu */
+const burger=document.getElementById('burger');
+const navlinks=document.getElementById('navlinks');
+burger.addEventListener('click', ()=>{
+  const open=navlinks.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+});
+navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  navlinks.classList.remove('open'); burger.setAttribute('aria-expanded',false);
+}));
+
+/* scroll reveal */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* rok ve footeru */
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
